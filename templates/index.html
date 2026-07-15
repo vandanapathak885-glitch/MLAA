@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Vehicle Count Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>🚗 Vehicle Count Prediction System</h1>
+     <form action="/predict" method="post" enctype="multipart/form-data">
+    <label>Location:</label>
+    <input type="text" name="location" placeholder="Intersection A / B / C"><br>
+
+    <label>Hour of Day:</label>
+    <input type="number" name="hour" min="0" max="23"><br>
+
+    <label>Accidents:</label>
+    <input type="number" name="accidents" min="0"><br>
+
+    <label>Upload Traffic Image:</label>
+    <input type="file" name="image" accept="image/*"><br>
+
+    <input type="submit" value="Predict">
+</form>
+
+{% if prediction_text %}
+    <h2>{{ prediction_text }}</h2>
+{% endif %}
+
+{% if image_url %}
+    <h3>Uploaded Image with Detected Vehicles</h3>
+    <img src="{{ image_url }}" alt="Detected Vehicles" width="600">
+{% endif %}
+</body>
+</html>
